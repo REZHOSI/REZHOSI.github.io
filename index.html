@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>R. Hossini – Master Violin Maker</title>
+  <meta name="description" content="Handcrafted violins by Rezgar Hossini – Scarborough, Ontario. Traditional methods, fine craftsmanship, available for serious musicians." />
+
+  <style>
+    :root{
+      --ink:#1b1b1b;
+      --paper:#faf7f0;
+      --muted:#6b6b6b;
+      --line:#e6dfd2;
+      --card:#ffffff;
+      --accent:#8b6f47;
+    }
+
+    *{
+      box-sizing:border-box;
+    }
+
+    body{
+      margin:0;
+      font-family: Georgia, "Times New Roman", serif;
+      background:var(--paper);
+      color:var(--ink);
+      line-height:1.6;
+    }
+
+    a{
+      color:var(--accent);
+      text-decoration:none;
+    }
+
+    a:hover{
+      text-decoration:underline;
+    }
+
+    .wrap{
+      max-width:1000px;
+      margin:0 auto;
+      padding:20px 26px;
+    }
+
+    header{
+      padding:32px 0 20px;
+      border-bottom:2px solid var(--line);
+    }
+
+    .top{
+      display:flex;
+      gap:20px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .pfp{
+      width:110px;
+      height:110px;
+      border-radius:50%;
+      object-fit:cover;
+      border:3px solid var(--line);
+      background:#fff;
+      box-shadow:0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    h1{
+      margin:0;
+      font-size:38px;
+      letter-spacing:0.5px;
+      font-weight:normal;
+    }
+
+    .sub{
+      margin-top:4px;
+      color:var(--muted);
+      font-size:15px;
+    }
+
+    .sub.fine{
+      font-size:13px;
+      margin-top:6px;
+      font-style:italic;
+    }
+
+    nav{
+      position:sticky;
+      top:0;
+      background:rgba(250,247,240,0.95);
+      backdrop-filter:blur(8px);
+      border-bottom:1px solid var(--line);
+      z-index:10;
+      box-shadow:0 2px 4px rgba(0,0,0,0.03);
+    }
+
+    nav .wrap{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      padding:14px 26px;
+    }
+
+    nav a{
+      text-decoration:none;
+      padding:9px 14px;
+      border:1px solid var(--line);
+      border-radius:10px;
+      background:#fff;
+      color:var(--ink);
+      font-size:14px;
+      transition:all 0.2s;
+    }
+
+    nav a:hover{
+      background:var(--accent);
+      color:#fff;
+      border-color:var(--accent);
+      text-decoration:none;
+    }
+
+    section{
+      padding:36px 0;
+      border-bottom:1px solid var(--line);
+    }
+
+    section:last-of-type{
+      border-bottom:none;
+    }
+
+    h2{
+      margin:0 0 16px;
+      font-size:26px;
+      font-weight:normal;
+      color:var(--accent);
+    }
+
+    p{
+      line-height:1.7;
+      margin:12px 0;
+    }
+
+    .fine{
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .hero{
+      margin-top:24px;
+      border:1px solid var(--line);
+      border-radius:16px;
+      overflow:hidden;
+      background:#fff;
+      box-shadow:0 4px 12px rgba(0,0,0,0.06);
+    }
+
+    .hero img{
+      width:100%;
+      display:block;
+      max-height:540px;
+      object-fit:cover;
+    }
+
+    .hero .cap{
+      padding:14px 16px;
+      color:var(--muted);
+      font-size:13px;
+      background:#fafafa;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+      margin-top:20px;
+    }
+
+    @media (max-width:900px){
+      .grid{
+        grid-template-columns:repeat(2,1fr);
+      }
+    }
+
+    @media (max-width:560px){
+      .grid{
+        grid-template-columns:1fr;
+      }
+    }
+
+    .ph{
+      width:100%;
+      aspect-ratio:4/3;
+      object-fit:cover;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:#fff;
+      transition:transform 0.2s, box-shadow 0.2s;
+      cursor:pointer;
+    }
+
+    .ph:hover{
+      transform:scale(1.02);
+      box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:18px;
+      margin-top:20px;
+    }
+
+    @media (max-width:760px){
+      .cards{
+        grid-template-columns:1fr;
+      }
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:18px;
+      box-shadow:0 2px 8px rgba(0,0,0,0.04);
+      transition:box-shadow 0.2s;
+    }
+
+    .card:hover{
+      box-shadow:0 4px 16px rgba(0,0,0,0.08);
+    }
+
+    .card h3{
+      margin:12px 0 8px;
+      font-size:19px;
+      font-weight:normal;
+      color:var(--accent);
+    }
+
+    .meta{
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.6;
+    }
+
+    .btn{
+      display:inline-block;
+      margin-top:14px;
+      padding:11px 18px;
+      border-radius:10px;
+      border:1px solid var(--accent);
+      text-decoration:none;
+      background:#fff;
+      color:var(--accent);
+      font-size:14px;
+      transition:all 0.2s;
+    }
+
+    .btn:hover{
+      background:var(--accent);
+      color:#fff;
+      text-decoration:none;
+    }
+
+    .contact-info{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:20px;
+      margin-top:16px;
+      box-shadow:0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .contact-info p{
+      margin:10px 0;
+    }
+
+    .contact-info a{
+      font-weight:bold;
+      color:var(--accent);
+      font-size:16px;
+    }
+
+    .archive-note{
+      margin-top:20px;
+      padding:14px;
+      background:#f9f6f0;
+      border-left:3px solid var(--accent);
+      border-radius:6px;
+    }
+
+    footer{
+      padding:24px 0;
+      text-align:center;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    /* Status labels for instruments */
+    .status.available{
+      color:green;
+      font-weight:bold;
+    }
+
+    .status.sold{
+      color:red;
+      font-weight:bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header / Hero -->
+  <header class="wrap">
+    <div class="top">
+      <img class="pfp" src="6.jpg" alt="R. Hossini violin scroll detail">
+
+      <div>
+        <h1>R. Hossini</h1>
+        <div class="sub">Master Violin Maker – Scarborough, Ontario</div>
+        <div class="sub fine">handmade instruments • Traditional craftsmanship • Fine art foundation</div>
+      </div>
+    </div>
+
+    <div class="hero">
+      <img src="2.jpg" alt="Handmade violin in natural window light">
+      <div class="cap">
+        A completed instrument photographed in natural light – each violin is built by hand from carefully selected tonewoods.
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="wrap">
+      <a href="#about">About</a>
+      <a href="#work">Workshop</a>
+      <a href="#instruments">Instruments</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+
+    <!-- About -->
+    <section id="about">
+      <h2>About the Maker</h2>
+      <p>
+        I hold a Master's degree in Fine Art, with formal training in oil painting and sculpture. While pursuing academic studies, I was drawn to the tradition of instrument making across cultures. Classical stringed instruments became a quiet but enduring focus.
+      </p>
+      <p>
+        Life led me into woodworking and the restoration of antique furniture and architectural woodwork. During the COVID-19 period, I returned to violin making with renewed discipline. Today, my personal collection includes over 35 handmade violins, each tested and played by musician friends who have followed this journey for years.
+      </p>
+      <p>
+        I work with traditional methods: hand carving, oil varnish, careful wood selection. Each instrument is built individually in my Scarborough workshop. In addition to my own work, I maintain a private collection of antique violins in controlled storage.
+      </p>
+    </section>
+
+    <!-- Workshop & Process -->
+    <section id="work">
+      <h2>Workshop &amp; Process</h2>
+      <p class="fine">
+        The bench, the UV curing chamber, hands carving scrolls, oil varnish aging under controlled light.
+      </p>
+
+      <div class="grid">
+        <img class="ph" src="UV%20light%20chamber%20%20for%20oil%20varnish%20dry%20and%20cured.jpg" alt="UV light chamber for oil varnish curing" title="UV chamber for varnish curing">
+        <img class="ph" src="7.jpg" alt="Hands carving violin scroll" title="Scroll carving in progress">
+        <img class="ph" src="3.jpg" alt="Completed scroll and pegbox detail" title="Scroll detail">
+        <img class="ph" src="5.jpg" alt="Maple back plate with warm oil varnish" title="Back plate, oil varnish">
+        <img class="ph" src="4.jpg" alt="Violin back detail with amber varnish" title="Back plate detail">
+        <img class="ph" src="6.jpg" alt="Carved scroll showing detail work" title="Scroll craftsmanship">
+      </div>
+
+      <div class="archive-note">
+        <p class="fine" style="margin:0;">
+          <strong>Archive photo from the COVID period:</strong>
+          <em>"lonly violin want to breath and have string on to sing . Go away Covid . go away"</em> – An unfinished instrument waiting by the window before it received its strings.
+        </p>
+      </div>
+
+      <div class="hero" style="margin-top:16px;">
+        <img src="lonly%20violin%20want%20to%20breath%20and%20have%20string%20on%20to%20sing%20.%20Go%20away%20Covid%20.%20go%20away.jpg"
+             alt="Unfinished violin by window during COVID period">
+        <div class="cap">
+          From the workshop during isolation – before the strings, before the voice.
+        </div>
+      </div>
+    </section>
+
+    <!-- Instruments -->
+    <section id="instruments">
+      <h2>Available Instruments</h2>
+      <p>
+        Each violin is built individually in my Scarborough workshop. Below are current instruments and recent builds.
+      </p>
+
+      <div class="cards">
+
+        <!-- Instrument 1 -->
+        <div class="card">
+          <img class="ph" src="5.jpg" alt="Violin back">
+          <h3>Back-Flame Model (2025)</h3>
+          <div class="meta">
+            <strong>Status:</strong> <span class="status available">Available</span><br><br>
+            <strong>Top:</strong> European Spruce<br>
+            <strong>Back &amp; Sides:</strong> Flamed Maple<br>
+            <strong>Varnish:</strong> Oil varnish, reddish-amber<br>
+            <strong>Notes:</strong> Bright response, excellent clarity and projection.
+          </div>
+          <a class="btn" href="mailto:Rezhosi@gmail.com">Email for Details</a>
+        </div>
+
+        <!-- Instrument 2 -->
+        <div class="card">
+          <img class="ph" src="2.jpg" alt="Violin by window">
+          <h3>Window-Light Model (2024)</h3>
+          <div class="meta">
+            <strong>Status:</strong> <span class="status sold">Sold</span><br><br>
+            <strong>Top:</strong> Spruce<br>
+            <strong>Back &amp; Sides:</strong> Maple<br>
+            <strong>Varnish:</strong> Warm golden oil varnish<br>
+            <strong>Notes:</strong> Smooth, mellow tone with warm midrange.
+          </div>
+          <a class="btn" href="mailto:Rezhosi@gmail.com">Email to Commission Similar</a>
+        </div>
+
+      </div>
+
+      <p class="fine" style="margin-top:24px;">
+        Additional instruments, antique violins, and works in progress are available upon request. Serious inquiries only – please email: <strong>Rezhosi@gmail.com</strong>.
+      </p>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2>Get in Touch</h2>
+      <p>
+        Whether you're interested in an available instrument, a custom commission, or just want to learn more about the work, I'm happy to answer questions.
+      </p>
+
+      <div class="contact-info">
+        <p><strong>Email:</strong> <a href="mailto:Rezhosi@gmail.com">Rezhosi@gmail.com</a></p>
+        <p><strong>Location:</strong> Scarborough, Ontario, Canada</p>
+        <p class="fine" style="margin-top:14px;">
+          I respond to inquiries within 1–2 business days. Photos, sound samples, and detailed information are available for serious buyers.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap">
+      © <span id="year"></span> R. Hossini – Master Violin Maker, Scarborough, Ontario<br>
+      <span class="fine">Handmade instruments built with traditional methods</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
